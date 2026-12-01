@@ -1,8 +1,6 @@
-# Serial calculator: your Verilog Academy kit
+# Serial calculator
 
-This folder holds the blocks you wrote in the Project Spine and everything you
-need for the last stage, P6: stitching them into a serial calculator and
-running it with real tools. Icarus Verilog simulates, GTKWave shows the
+Icarus Verilog simulates, GTKWave shows the
 waveforms and Yosys synthesizes. The tutorial for this stage:
 https://teaching.dcn.itec.kit.edu/verilog-academy/en/hardware/projects/06-serial-system
 
