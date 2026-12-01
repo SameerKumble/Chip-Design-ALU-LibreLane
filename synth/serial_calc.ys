@@ -1,0 +1,19 @@
+# Yosys: synthesize the serial calculator and check what was built.
+# Run it from the kit folder:   yosys -s synth/serial_calc.ys
+
+read_verilog rtl/serial_calc.v rtl/uart_rx.v rtl/uart_tx.v rtl/fifo.v rtl/alu.v
+read_verilog rtl/timer.v rtl/tick_gen.v rtl/rr_arbiter.v rtl/bus_mux.v
+
+# Build the hierarchy below serial_calc; a missing module is an error.
+hierarchy -check -top serial_calc
+
+# Generic synthesis: gates, multiplexers and flip-flops, no particular FPGA.
+synth -top serial_calc
+
+# Stop with an error if something went wrong in the design:
+# a latch (storage without a clock) or a signal with two drivers.
+select -assert-none t:$_DLATCH*
+check -assert
+
+# How big is it? One table per module, then the total.
+stat -top serial_calc
